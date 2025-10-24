@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "Project Crest - On-Device AI",
+    "version": "1.0.0",
+    "description": "Intelligent YouTube volume control using Chrome's built-in AI to detect loud sounds from subtitles",
+    "permissions": [
+        "ai",
+        "activeTab",
+        "storage"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.youtube.com/*"
+            ],
+            "js": [
+                "content-script.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "background": {
+        "service_worker": "service-worker.js"
+    },
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    },
+    "action": {
+        "default_title": "Project Crest - AI Volume Control"
+    }
+}
